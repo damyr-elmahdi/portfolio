@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elmahdi Damyr</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080b0f;
+      --bg2: #0d1117;
+      --panel: #0f1923;
+      --border: #1a2a3a;
+      --accent: #00ffe0;
+      --accent2: #00aaff;
+      --accent3: #ff3c6e;
+      --text: #c8d8e8;
+      --muted: #4a6070;
+      --mono: 'Share Tech Mono', monospace;
+      --head: 'Rajdhani', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--mono); line-height: 1.7; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: linear-gradient(rgba(0,255,224,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,224,0.03) 1px, transparent 1px);
+      background-size: 40px 40px; pointer-events: none; z-index: 0;
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+      pointer-events: none; z-index: 9999;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem; background: rgba(8,11,15,0.85);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--head); font-size: 1.5rem; font-weight: 700; letter-spacing: 4px; color: var(--accent); text-shadow: 0 0 20px rgba(0,255,224,0.5); }
+    .nav-logo span { color: var(--accent3); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; transition: color 0.2s, text-shadow 0.2s; }
+    nav a:hover { color: var(--accent); text-shadow: 0 0 10px rgba(0,255,224,0.6); }
+    section { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 7rem 2rem; }
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 10rem; max-width: 100%; padding-left: 8rem; padding-right: 8rem; }
+    .hero-tag { font-size: 0.72rem; letter-spacing: 5px; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s; }
+    .hero-tag::before { content: '> '; color: var(--accent3); }
+    .hero-name { font-family: var(--head); font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 700; line-height: 1; letter-spacing: 2px; color: #fff; margin-bottom: 0.5rem; opacity: 0; animation: fadeUp 0.6s ease forwards 0.4s; }
+    .hero-name .accent { color: var(--accent); text-shadow: 0 0 30px rgba(0,255,224,0.4); }
+    .hero-role { font-family: var(--head); font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 300; color: var(--muted); letter-spacing: 6px; text-transform: uppercase; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.6s ease forwards 0.6s; }
+    .hero-desc { max-width: 520px; color: var(--text); font-size: 0.9rem; line-height: 1.9; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.6s ease forwards 0.8s; }
+    .hero-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s ease forwards 1s; }
+    .btn { display: inline-block; padding: 0.75rem 2rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; border: 1px solid var(--accent); color: var(--accent); background: transparent; cursor: pointer; transition: all 0.2s; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+    .btn:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 25px rgba(0,255,224,0.4); }
+    .btn-ghost { border-color: var(--muted); color: var(--muted); }
+    .btn-ghost:hover { background: var(--muted); color: var(--bg); box-shadow: none; }
+    .terminal-deco { position: absolute; right: 6rem; top: 50%; transform: translateY(-50%); width: 340px; background: var(--panel); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s; }
+    .term-bar { background: var(--border); padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; color: var(--muted); }
+    .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .d1 { background: #ff5f56; } .d2 { background: #ffbd2e; } .d3 { background: #27c93f; }
+    .term-body { padding: 1.2rem; font-size: 0.78rem; line-height: 2; }
+    .term-line { display: block; }
+    .term-prompt { color: var(--accent); } .term-cmd { color: #fff; } .term-out { color: var(--accent2); } .term-comment { color: var(--muted); }
+    .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: middle; }
+    .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 3.5rem; }
+    .section-num { font-size: 0.7rem; color: var(--accent3); letter-spacing: 3px; }
+    .section-title { font-family: var(--head); font-size: 2.5rem; font-weight: 700; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
+    .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+    #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { color: var(--text); font-size: 0.88rem; line-height: 2; margin-bottom: 1.2rem; }
+    .about-text p span { color: var(--accent); }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .stat-box { background: var(--panel); padding: 2rem; text-align: center; }
+    .stat-num { font-family: var(--head); font-size: 2.8rem; font-weight: 700; color: var(--accent); text-shadow: 0 0 20px rgba(0,255,224,0.3); display: block; }
+    .stat-label { font-size: 0.7rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+
+    /* ── GITHUB CONNECT ── */
+    .gh-connect { background: var(--panel); border: 1px solid var(--border); padding: 1.8rem 2.2rem; margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+    .gh-connect-label { font-size: 0.72rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; white-space: nowrap; padding-top: 0.7rem; }
+    .gh-connect-label span { color: var(--accent3); }
+    .gh-input-group { display: flex; flex-direction: column; flex: 1; min-width: 260px; gap: 0.5rem; }
+    .gh-input-row { display: flex; }
+    .gh-prefix { padding: 0.65rem 0.9rem; background: var(--border); font-size: 0.78rem; color: var(--muted); white-space: nowrap; border: 1px solid var(--border); border-right: none; }
+    .gh-input { flex: 1; padding: 0.65rem 1rem; background: var(--bg2); border: 1px solid var(--border); border-right: none; outline: none; font-family: var(--mono); font-size: 0.82rem; color: var(--accent); caret-color: var(--accent); }
+    .gh-input::placeholder { color: var(--muted); }
+    .gh-fetch-btn { padding: 0.65rem 1.8rem; background: transparent; border: 1px solid var(--accent); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .gh-fetch-btn:hover { background: var(--accent); color: var(--bg); }
+    .gh-fetch-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .gh-status { font-size: 0.72rem; letter-spacing: 2px; min-height: 1.2rem; }
+    .gh-status.loading { color: var(--accent2); } .gh-status.error { color: var(--accent3); } .gh-status.success { color: var(--accent); }
+
+    .gh-profile { display: none; align-items: center; gap: 1rem; padding: 1rem 1.5rem; background: rgba(0,255,224,0.04); border: 1px solid rgba(0,255,224,0.15); margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .gh-profile.visible { display: flex; }
+    .gh-avatar { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+    .gh-profile-name { font-family: var(--head); font-size: 1.1rem; font-weight: 600; color: #fff; letter-spacing: 2px; }
+    .gh-profile-meta { font-size: 0.72rem; color: var(--muted); letter-spacing: 2px; margin-top: 0.2rem; }
+    .gh-profile-meta span { color: var(--accent2); margin-right: 1rem; }
+
+    .gh-sort-bar { display: none; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .gh-sort-bar.visible { display: flex; }
+    .gh-sort-label { font-size: 0.68rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+    .sort-btn { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 2px; padding: 0.3rem 0.9rem; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; text-transform: uppercase; transition: all 0.2s; }
+    .sort-btn:hover, .sort-btn.active { border-color: var(--accent); color: var(--accent); }
+    .gh-repo-count { font-size: 0.68rem; letter-spacing: 2px; color: var(--muted); margin-left: auto; }
+
+    /* ── PROJECT CARDS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+    .project-card { background: var(--panel); border: 1px solid var(--border); padding: 2rem; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); display: flex; flex-direction: column; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.3s; }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-id { font-size: 0.65rem; letter-spacing: 4px; color: var(--accent3); margin-bottom: 0.8rem; }
+    .project-name { font-family: var(--head); font-size: 1.3rem; font-weight: 600; letter-spacing: 2px; color: #fff; margin-bottom: 0.7rem; word-break: break-word; }
+    .project-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+    .tag { font-size: 0.62rem; letter-spacing: 2px; padding: 0.22rem 0.65rem; border: 1px solid var(--border); color: var(--accent2); text-transform: uppercase; }
+    .tag.lang-tag { color: var(--accent); border-color: rgba(0,255,224,0.25); }
+    .project-stats { display: flex; gap: 1.2rem; margin-bottom: 1.2rem; font-size: 0.72rem; color: var(--muted); }
+    .project-links { display: flex; gap: 1rem; margin-top: auto; }
+    .proj-link { font-size: 0.7rem; letter-spacing: 2px; text-decoration: none; color: var(--accent); text-transform: uppercase; transition: text-shadow 0.2s; }
+    .proj-link:hover { text-shadow: 0 0 10px rgba(0,255,224,0.6); }
+    .proj-link::before { content: '-> '; }
+
+    .empty-state { text-align: center; padding: 4rem 2rem; color: var(--muted); font-size: 0.82rem; letter-spacing: 2px; border: 1px dashed var(--border); grid-column: 1/-1; }
+    .empty-state .em-icon { font-size: 2rem; margin-bottom: 1rem; opacity: 0.4; }
+
+    .skeleton { background: linear-gradient(90deg, var(--panel) 25%, var(--border) 50%, var(--panel) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 2px; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* ── SKILLS ── */
+    .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+    .skill-group { background: var(--panel); border: 1px solid var(--border); padding: 1.8rem; }
+    .skill-group-title { font-family: var(--head); font-size: 0.9rem; font-weight: 600; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+    .skill-item { margin-bottom: 1rem; }
+    .skill-top { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+    .skill-name { font-size: 0.8rem; color: var(--text); } .skill-pct { font-size: 0.75rem; color: var(--accent2); }
+    .skill-bar { height: 3px; background: var(--border); overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); animation: fillBar 1.4s ease forwards; transform-origin: left; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; padding-bottom: 10rem; }
+    .contact-sub { font-size: 0.8rem; letter-spacing: 3px; color: var(--muted); margin-bottom: 1rem; }
+    .contact-heading { font-family: var(--head); font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; letter-spacing: 3px; color: #fff; margin-bottom: 1.5rem; }
+    .contact-heading span { color: var(--accent); }
+    .contact-desc { max-width: 480px; margin: 0 auto 2.5rem; font-size: 0.85rem; color: var(--muted); line-height: 1.9; }
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem; }
+    .contact-link { font-size: 0.72rem; letter-spacing: 3px; text-decoration: none; color: var(--muted); text-transform: uppercase; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link::before { content: '//'; color: var(--accent3); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-size: 0.7rem; letter-spacing: 3px; color: var(--muted); }
+    .corner-deco { position: absolute; top: 0; right: 0; width: 80px; height: 80px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); opacity: 0.2; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes fillBar { from { width: 0; } }
+
+    @media (max-width: 900px) {
+      #hero { padding-left: 2rem; padding-right: 2rem; }
+      .terminal-deco { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .hero-name { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ELMAHDI<span>.</span>DAMYR</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="position:relative;">
+  <div class="hero-tag">Software Developer — Open to opportunities</div>
+  <h1 class="hero-name">ELMAHDI <span class="accent">DAMYR</span></h1>
+  <div class="hero-role">Full Stack Engineer</div>
+  <p class="hero-desc">I build scalable systems and clean interfaces. Passionate about performance, developer experience, and shipping things that matter.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn">View Projects</a>
+    <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+  </div>
+  <div class="terminal-deco">
+    <div class="term-bar">
+      <span class="term-dot d1"></span><span class="term-dot d2"></span><span class="term-dot d3"></span>
+      <span style="margin-left:0.5rem;">~/portfolio — zsh</span>
+    </div>
+    <div class="term-body">
+      <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cmd">whoami</span></span>
+      <span class="term-line term-out">elmhdi_damyr</span>
+      <span class="term-line"> </span>
+      <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cmd">cat skills.txt</span></span>
+      <span class="term-line term-out">React · Node · TypeScript</span>
+      <span class="term-line term-out">Angular · Express · Spring Boot  </span>
+      <span class="term-line term-out">Python · MySQL · Docker</span>
+      <span class="term-line term-out">mongoDB · Redis · GraphQL</span>
+      <span class="term-line"> </span>
+      <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cmd">git log --oneline -1</span></span>
+      <span class="term-line term-comment"># 3 years building prod systems</span>
+      <span class="term-line"> </span>
+      <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cursor"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Hey — I'm <span>Elmahdi</span>, a full stack developer based in San Francisco. I specialize in building <span>fast, reliable web applications</span> from the ground up.</p>
+      <p>I care deeply about clean code, thoughtful architecture, and the developer experience. I've shipped products used by thousands of users across fintech, SaaS, and open-source tooling.</p>
+      <p>When I'm not coding, I'm contributing to open source, writing about systems design, or tinkering with my homelab.</p>
+      <br/>
+      <a href="#contact" class="btn" style="font-size:0.72rem;">Let's Talk →</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box"><span class="stat-num">3+</span><span class="stat-label">Years Exp</span></div>
+      <div class="stat-box"><span class="stat-num">24</span><span class="stat-label">Projects</span></div>
+      <div class="stat-box"><span class="stat-num">8</span><span class="stat-label">Open Source</span></div>
+      <div class="stat-box"><span class="stat-num">∞</span><span class="stat-label">Coffee</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- GitHub Connect -->
+  <div class="gh-connect">
+    <div class="gh-connect-label">// <span>GITHUB</span> CONNECT</div>
+    <div class="gh-input-group">
+      <div class="gh-input-row">
+        <span class="gh-prefix">github.com/</span>
+        <input class="gh-input" id="ghUsername" type="text" placeholder="your-username" autocomplete="off" spellcheck="false"/>
+        <button class="gh-fetch-btn" id="ghFetchBtn" onclick="fetchGitHub()">FETCH REPOS</button>
+      </div>
+      <div class="gh-status" id="ghStatus"></div>
+    </div>
+  </div>
+
+  <!-- Profile (shown after fetch) -->
+  <div class="gh-profile" id="ghProfile">
+    <img class="gh-avatar" id="ghAvatar" src="" alt="avatar"/>
+    <div>
+      <div class="gh-profile-name" id="ghName"></div>
+      <div class="gh-profile-meta" id="ghMeta"></div>
+    </div>
+    <a id="ghProfileLink" href="#" target="_blank" rel="noopener" class="proj-link" style="margin-left:auto;">View Profile</a>
+  </div>
+
+  <!-- Sort bar -->
+  <div class="gh-sort-bar" id="ghSortBar">
+    <span class="gh-sort-label">// Sort:</span>
+    <button class="sort-btn active" onclick="sortRepos('stars',this)">★ Stars</button>
+    <button class="sort-btn" onclick="sortRepos('updated',this)">↻ Recent</button>
+    <button class="sort-btn" onclick="sortRepos('forks',this)">⑂ Forks</button>
+    <button class="sort-btn" onclick="sortRepos('name',this)">A–Z Name</button>
+    <span class="gh-repo-count" id="ghRepoCount"></span>
+  </div>
+
+  <!-- Grid -->
+  <div class="projects-grid" id="projectsGrid">
+    <div class="empty-state">
+      <div class="em-icon">⌗</div>
+      <div>// ENTER YOUR GITHUB USERNAME ABOVE TO LOAD YOUR REPOS</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-container">
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">React / Next.js</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">TypeScript</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">CSS / Tailwind</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Backend</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Node.js / Express</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Python / FastAPI</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">PostgreSQL / Redis</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">DevOps & Tools</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Docker / K8s</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">AWS / Vercel</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">CI/CD / Git</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header" style="justify-content:center; margin-bottom:2rem;">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <p class="contact-sub">// Don't be a stranger</p>
+  <h2 class="contact-heading">Let's Build Something <span>Great</span></h2>
+  <p class="contact-desc">I'm currently open to full-time roles and interesting freelance projects. Have an idea or an opportunity? Let's talk.</p>
+  <a href="mailto:mahdidamyr@gmail.com" class="btn">Say Hello →</a>
+  <div class="contact-links">
+    <a href="https://github.com/damyr-elmahdi" class="contact-link">GitHub</a>
+    <a href="https://www.linkedin.com/in/el-mahdi-damyr" class="contact-link">LinkedIn</a>
+    <a href="https://x.com/DAM_ELMAHDI" class="contact-link">Twitter</a>
+    <a href="https://docs.google.com/document/d/1-g5mZyxdLd7ncIy3pPAD8VjCF-H1T9YF/edit?usp=drive_link&ouid=111782307825177430789&rtpof=true&sd=true" class="contact-link">Resume</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 ELMAHDI DAMYR — DESIGNED & BUILT WITH INTENT</span>
+</footer>
+
+<script>
+  let allRepos = [];
+  let currentSort = 'stars';
+
+  document.getElementById('ghUsername').addEventListener('keydown', e => {
+    if (e.key === 'Enter') fetchGitHub();
+  });
+
+  async function fetchGitHub() {
+    const username = document.getElementById('ghUsername').value.trim();
+    if (!username) return setStatus('// Enter a GitHub username first', 'error');
+
+    const btn = document.getElementById('ghFetchBtn');
+    btn.disabled = true;
+    setStatus('// Connecting to GitHub API...', 'loading');
+    showSkeletons();
+
+    try {
+      const userRes = await fetch('https://github.com/damyr-elmahdi');
+      if (!userRes.ok) {
+        if (userRes.status === 404) throw new Error('User "' + username + '" not found on GitHub');
+        if (userRes.status === 403) throw new Error('API rate limit reached — try again in a minute');
+        throw new Error('GitHub API error (' + userRes.status + ')');
+      }
+      const user = await userRes.json();
+
+      setStatus('// Fetching repositories...', 'loading');
+      const repoRes = await fetch('https://api.github.com/users/' + username + '/repos?per_page=100&sort=pushed');
+      if (!repoRes.ok) throw new Error('Failed to fetch repos');
+      const repos = await repoRes.json();
+
+      allRepos = repos.filter(r => !r.fork);
+      showProfile(user);
+      sortRepos(currentSort, null);
+
+      const hidden = repos.length - allRepos.length;
+      setStatus('// Loaded ' + allRepos.length + ' repos' + (hidden > 0 ? ' (' + hidden + ' forks hidden)' : '') + ' — sorted by stars', 'success');
+    } catch (err) {
+      setStatus('// Error: ' + err.message, 'error');
+      document.getElementById('projectsGrid').innerHTML = '<div class="empty-state"><div class="em-icon">✕</div><div>' + err.message + '</div></div>';
+      document.getElementById('ghProfile').classList.remove('visible');
+      document.getElementById('ghSortBar').classList.remove('visible');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function showProfile(user) {
+    document.getElementById('ghAvatar').src = user.avatar_url;
+    document.getElementById('ghName').textContent = (user.name || user.login).toUpperCase();
+    document.getElementById('ghProfileLink').href = user.html_url;
+    const meta = [];
+    if (user.followers) meta.push('<span>↑ ' + user.followers + ' followers</span>');
+    if (user.public_repos) meta.push('<span>⌗ ' + user.public_repos + ' public repos</span>');
+    if (user.location) meta.push('<span>◎ ' + user.location + '</span>');
+    document.getElementById('ghMeta').innerHTML = meta.join('');
+    document.getElementById('ghProfile').classList.add('visible');
+    document.getElementById('ghSortBar').classList.add('visible');
+  }
+
+  function sortRepos(by, btnEl) {
+    currentSort = by;
+    if (btnEl) {
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+    const sorted = [...allRepos].sort((a, b) => {
+      if (by === 'stars')   return b.stargazers_count - a.stargazers_count;
+      if (by === 'forks')   return b.forks_count - a.forks_count;
+      if (by === 'updated') return new Date(b.pushed_at) - new Date(a.pushed_at);
+      if (by === 'name')    return a.name.localeCompare(b.name);
+      return 0;
+    });
+    document.getElementById('ghRepoCount').textContent = sorted.length + ' repos';
+    renderRepos(sorted);
+  }
+
+  function renderRepos(repos) {
+    const grid = document.getElementById('projectsGrid');
+    if (!repos.length) {
+      grid.innerHTML = '<div class="empty-state"><div class="em-icon">⌗</div><div>// No public repositories found</div></div>';
+      return;
+    }
+    grid.innerHTML = repos.map(function(repo, i) {
+      const num = String(i + 1).padStart(3, '0');
+      const desc = repo.description ? escHtml(repo.description) : '<em style="opacity:0.5">No description</em>';
+      const lang = repo.language;
+      const updated = timeAgo(repo.pushed_at);
+      const langTag = lang ? '<span class="tag lang-tag">' + lang + '</span>' : '';
+      const topicTags = (repo.topics || []).slice(0, 3).map(t => '<span class="tag">' + t + '</span>').join('');
+      const liveLink = repo.homepage ? '<a href="' + repo.homepage + '" target="_blank" rel="noopener" class="proj-link">Live Demo</a>' : '';
+      return '<div class="project-card" style="animation:fadeUp 0.4s ease forwards ' + (i * 0.05) + 's;opacity:0;">' +
+        '<div class="corner-deco"></div>' +
+        '<div class="project-id">REPO_' + num + '</div>' +
+        '<div class="project-name">' + escHtml(repo.name.replace(/-/g, ' ').toUpperCase()) + '</div>' +
+        '<p class="project-desc">' + desc + '</p>' +
+        '<div class="project-tags">' + langTag + topicTags + '</div>' +
+        '<div class="project-stats"><span>★ ' + repo.stargazers_count + '</span><span>⑂ ' + repo.forks_count + '</span><span>↻ ' + updated + '</span></div>' +
+        '<div class="project-links"><a href="' + repo.html_url + '" target="_blank" rel="noopener" class="proj-link">GitHub</a>' + liveLink + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function showSkeletons() {
+    document.getElementById('projectsGrid').innerHTML = Array(6).fill(0).map(() =>
+      '<div class="project-card">' +
+      '<div class="skeleton" style="height:10px;width:60px;margin-bottom:1rem;"></div>' +
+      '<div class="skeleton" style="height:20px;width:75%;margin-bottom:0.8rem;"></div>' +
+      '<div class="skeleton" style="height:10px;width:100%;margin-bottom:0.4rem;"></div>' +
+      '<div class="skeleton" style="height:10px;width:80%;margin-bottom:0.4rem;"></div>' +
+      '<div class="skeleton" style="height:10px;width:65%;margin-bottom:1.5rem;"></div>' +
+      '<div style="display:flex;gap:0.5rem;margin-bottom:1rem;"><div class="skeleton" style="height:22px;width:55px;"></div><div class="skeleton" style="height:22px;width:55px;"></div></div>' +
+      '<div class="skeleton" style="height:10px;width:45%;"></div></div>'
+    ).join('');
+  }
+
+  function setStatus(msg, type) {
+    const el = document.getElementById('ghStatus');
+    el.textContent = msg;
+    el.className = 'gh-status ' + type;
+  }
+
+  function timeAgo(dateStr) {
+    const days = Math.floor((Date.now() - new Date(dateStr)) / 86400000);
+    if (days === 0) return 'today';
+    if (days === 1) return '1d ago';
+    if (days < 30) return days + 'd ago';
+    if (days < 365) return Math.floor(days / 30) + 'mo ago';
+    return Math.floor(days / 365) + 'y ago';
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>

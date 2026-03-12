@@ -1,20 +1,18 @@
 export const config = { runtime: 'edge' };
 
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-const ALLOWED_PATHS = /^\/users\/[a-zA-Z0-9_.-]+\/(repos|followers)?$|^\/users\/[a-zA-Z0-9_.-]+$/;
-
 export default async function handler(req) {
   const url = new URL(req.url);
   const ghPath = url.searchParams.get('path');
 
-  if (!ghPath || !ALLOWED_PATHS.test(ghPath)) {
-    return new Response(JSON.stringify({ error: 'Invalid path' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' }
-    });
+  if (!ghPath || !/^\/users\/[a-zA-Z0-9_.-]+(\/repos)?$/.test(ghPath)) {
+    return json({ error: 'Invalid path' }, 400);
   }
 
-  const ghUrl = `https://api.github.com${ghPath}${url.search.replace(/^\?path=[^&]+&?/, url.search.includes('&') ? '?' : '')}`;
+  // Forward all query params except 'path' to GitHub
+  const ghUrl = new URL('https://api.github.com' + ghPath);
+  url.searchParams.forEach((val, key) => {
+    if (key !== 'path') ghUrl.searchParams.set(key, val);
+  });
 
   const headers = {
     'Accept': 'application/vnd.github+json',
@@ -22,33 +20,25 @@ export default async function handler(req) {
     'X-GitHub-Api-Version': '2022-11-28',
   };
 
-  if (GITHUB_TOKEN) {
-    headers['Authorization'] = `Bearer ${GITHUB_TOKEN}`;
-  }
-
-  // Build clean GitHub URL
-  const targetUrl = new URL(`https://api.github.com${ghPath}`);
-  // Forward any extra query params (per_page, sort, etc.)
-  url.searchParams.forEach((val, key) => {
-    if (key !== 'path') targetUrl.searchParams.set(key, val);
-  });
+  const token = process.env.GITHUB_TOKEN;
+  if (token) headers['Authorization'] = 'Bearer ' + token;
 
   try {
-    const ghRes = await fetch(targetUrl.toString(), { headers });
-    const data = await ghRes.json();
-
-    return new Response(JSON.stringify(data), {
-      status: ghRes.status,
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 's-maxage=60, stale-while-revalidate=300'
-      }
-    });
+    const res = await fetch(ghUrl.toString(), { headers });
+    const data = await res.json();
+    return json(data, res.status);
   } catch (err) {
-    return new Response(JSON.stringify({ error: 'Upstream error', detail: err.message }), {
-      status: 502,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return json({ error: 'Upstream error', detail: err.message }, 502);
   }
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 's-maxage=60, stale-while-revalidate=300',
+    },
+  });
 }

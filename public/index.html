@@ -246,18 +246,8 @@
     <div class="section-line"></div>
   </div>
 
-  <!-- GitHub Connect -->
-  <div class="gh-connect">
-    <div class="gh-connect-label">// <span>GITHUB</span> CONNECT</div>
-    <div class="gh-input-group">
-      <div class="gh-input-row">
-        <span class="gh-prefix">github.com/</span>
-        <input class="gh-input" id="ghUsername" type="text" placeholder="your-username" autocomplete="off" spellcheck="false"/>
-        <button class="gh-fetch-btn" id="ghFetchBtn" onclick="fetchGitHub()">FETCH REPOS</button>
-      </div>
-      <div class="gh-status" id="ghStatus"></div>
-    </div>
-  </div>
+  <!-- GitHub status (loading indicator only) -->
+  <div class="gh-status" id="ghStatus" style="margin-bottom:1rem;"></div>
 
   <!-- Profile (shown after fetch) -->
   <div class="gh-profile" id="ghProfile">
@@ -340,34 +330,26 @@
   <span>© 2026 ELMAHDI DAMYR — DESIGNED & BUILT WITH INTENT</span>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  let allRepos = [];
-  let currentSort = 'stars';
+<script>
+  const GITHUB_USERNAME = 'damyr-elmahdi';
+  let allRepos = [], currentSort = 'stars';
 
-  document.getElementById('ghUsername').addEventListener('keydown', e => {
-    if (e.key === 'Enter') fetchGitHub();
-  });
+  // Auto-fetch on page load
+  document.addEventListener('DOMContentLoaded', () => fetchGitHub());
 
   async function fetchGitHub() {
-    const username = document.getElementById('ghUsername').value.trim();
-    if (!username) return setStatus('// Enter a GitHub username first', 'error');
-
-    const btn = document.getElementById('ghFetchBtn');
-    btn.disabled = true;
-    setStatus('// Connecting to GitHub API...', 'loading');
+    setStatus('// Loading repositories...', 'loading');
     showSkeletons();
-
     try {
-      const userRes = await fetch('/api/github?path=/users/' + username);
+      const userRes = await fetch('/api/github?path=/users/' + GITHUB_USERNAME);
       if (!userRes.ok) {
-        if (userRes.status === 404) throw new Error('User "' + username + '" not found on GitHub');
-        if (userRes.status === 403) throw new Error('API rate limit reached — try again in a minute');
+        if (userRes.status === 404) throw new Error('GitHub user not found');
+        if (userRes.status === 403) throw new Error('API rate limit reached — try again shortly');
         throw new Error('GitHub API error (' + userRes.status + ')');
       }
       const user = await userRes.json();
 
-      setStatus('// Fetching repositories...', 'loading');
-      const repoRes = await fetch('/api/github?path=/users/' + username + '/repos&per_page=100&sort=pushed');
+      const repoRes = await fetch('/api/github?path=/users/' + GITHUB_USERNAME + '/repos&per_page=100&sort=pushed');
       if (!repoRes.ok) throw new Error('Failed to fetch repos');
       const repos = await repoRes.json();
 
@@ -376,14 +358,13 @@
       sortRepos(currentSort, null);
 
       const hidden = repos.length - allRepos.length;
-      setStatus('// Loaded ' + allRepos.length + ' repos' + (hidden > 0 ? ' (' + hidden + ' forks hidden)' : '') + ' — sorted by stars', 'success');
+      setStatus('// ' + allRepos.length + ' repos loaded' + (hidden > 0 ? ' (' + hidden + ' forks hidden)' : ''), 'success');
     } catch (err) {
       setStatus('// Error: ' + err.message, 'error');
-      document.getElementById('projectsGrid').innerHTML = '<div class="empty-state"><div class="em-icon">✕</div><div>' + err.message + '</div></div>';
+      document.getElementById('projectsGrid').innerHTML =
+        '<div class="empty-state"><div class="em-icon">✕</div><div>' + escHtml(err.message) + '</div></div>';
       document.getElementById('ghProfile').classList.remove('visible');
       document.getElementById('ghSortBar').classList.remove('visible');
-    } finally {
-      btn.disabled = false;
     }
   }
 
@@ -392,9 +373,9 @@
     document.getElementById('ghName').textContent = (user.name || user.login).toUpperCase();
     document.getElementById('ghProfileLink').href = user.html_url;
     const meta = [];
-    if (user.followers) meta.push('<span>↑ ' + user.followers + ' followers</span>');
-    if (user.public_repos) meta.push('<span>⌗ ' + user.public_repos + ' public repos</span>');
-    if (user.location) meta.push('<span>◎ ' + user.location + '</span>');
+    if (user.followers)    meta.push('<span>↑ ' + user.followers + ' followers</span>');
+    if (user.public_repos) meta.push('<span>⌗ ' + user.public_repos + ' repos</span>');
+    if (user.location)     meta.push('<span>◎ ' + user.location + '</span>');
     document.getElementById('ghMeta').innerHTML = meta.join('');
     document.getElementById('ghProfile').classList.add('visible');
     document.getElementById('ghSortBar').classList.add('visible');
@@ -420,26 +401,26 @@
   function renderRepos(repos) {
     const grid = document.getElementById('projectsGrid');
     if (!repos.length) {
-      grid.innerHTML = '<div class="empty-state"><div class="em-icon">⌗</div><div>// No public repositories found</div></div>';
+      grid.innerHTML = '<div class="empty-state"><div class="em-icon">⌗</div><div>// No public repos found</div></div>';
       return;
     }
-    grid.innerHTML = repos.map(function(repo, i) {
-      const num = String(i + 1).padStart(3, '0');
-      const desc = repo.description ? escHtml(repo.description) : '<em style="opacity:0.5">No description</em>';
-      const lang = repo.language;
-      const updated = timeAgo(repo.pushed_at);
-      const langTag = lang ? '<span class="tag lang-tag">' + lang + '</span>' : '';
-      const topicTags = (repo.topics || []).slice(0, 3).map(t => '<span class="tag">' + t + '</span>').join('');
-      const liveLink = repo.homepage ? '<a href="' + repo.homepage + '" target="_blank" rel="noopener" class="proj-link">Live Demo</a>' : '';
-      return '<div class="project-card" style="animation:fadeUp 0.4s ease forwards ' + (i * 0.05) + 's;opacity:0;">' +
+    grid.innerHTML = repos.map((repo, i) => {
+      const num    = String(i + 1).padStart(3, '0');
+      const desc   = repo.description ? escHtml(repo.description) : '<em style="opacity:0.5">No description</em>';
+      const lang   = repo.language ? '<span class="tag lang-tag">' + repo.language + '</span>' : '';
+      const topics = (repo.topics || []).slice(0, 3).map(t => '<span class="tag">' + t + '</span>').join('');
+      const live   = repo.homepage ? '<a href="' + repo.homepage + '" target="_blank" rel="noopener" class="proj-link">Live Demo</a>' : '';
+      return (
+        '<div class="project-card" style="animation:fadeUp 0.4s ease forwards ' + (i * 0.05) + 's;opacity:0;">' +
         '<div class="corner-deco"></div>' +
         '<div class="project-id">REPO_' + num + '</div>' +
-        '<div class="project-name">' + escHtml(repo.name.replace(/-/g, ' ').toUpperCase()) + '</div>' +
+        '<div class="project-name">' + escHtml(repo.name.replace(/-/g,' ').toUpperCase()) + '</div>' +
         '<p class="project-desc">' + desc + '</p>' +
-        '<div class="project-tags">' + langTag + topicTags + '</div>' +
-        '<div class="project-stats"><span>★ ' + repo.stargazers_count + '</span><span>⑂ ' + repo.forks_count + '</span><span>↻ ' + updated + '</span></div>' +
-        '<div class="project-links"><a href="' + repo.html_url + '" target="_blank" rel="noopener" class="proj-link">GitHub</a>' + liveLink + '</div>' +
-        '</div>';
+        '<div class="project-tags">' + lang + topics + '</div>' +
+        '<div class="project-stats"><span>★ ' + repo.stargazers_count + '</span><span>⑂ ' + repo.forks_count + '</span><span>↻ ' + timeAgo(repo.pushed_at) + '</span></div>' +
+        '<div class="project-links"><a href="' + repo.html_url + '" target="_blank" rel="noopener" class="proj-link">GitHub</a>' + live + '</div>' +
+        '</div>'
+      );
     }).join('');
   }
 
@@ -449,8 +430,7 @@
       '<div class="skeleton" style="height:10px;width:60px;margin-bottom:1rem;"></div>' +
       '<div class="skeleton" style="height:20px;width:75%;margin-bottom:0.8rem;"></div>' +
       '<div class="skeleton" style="height:10px;width:100%;margin-bottom:0.4rem;"></div>' +
-      '<div class="skeleton" style="height:10px;width:80%;margin-bottom:0.4rem;"></div>' +
-      '<div class="skeleton" style="height:10px;width:65%;margin-bottom:1.5rem;"></div>' +
+      '<div class="skeleton" style="height:10px;width:80%;margin-bottom:1.5rem;"></div>' +
       '<div style="display:flex;gap:0.5rem;margin-bottom:1rem;"><div class="skeleton" style="height:22px;width:55px;"></div><div class="skeleton" style="height:22px;width:55px;"></div></div>' +
       '<div class="skeleton" style="height:10px;width:45%;"></div></div>'
     ).join('');
@@ -458,17 +438,23 @@
 
   function setStatus(msg, type) {
     const el = document.getElementById('ghStatus');
+    if (!el) return;
     el.textContent = msg;
     el.className = 'gh-status ' + type;
   }
 
-  function timeAgo(dateStr) {
-    const days = Math.floor((Date.now() - new Date(dateStr)) / 86400000);
+  function timeAgo(d) {
+    const days = Math.floor((Date.now() - new Date(d)) / 86400000);
     if (days === 0) return 'today';
     if (days === 1) return '1d ago';
-    if (days < 30) return days + 'd ago';
+    if (days < 30)  return days + 'd ago';
     if (days < 365) return Math.floor(days / 30) + 'mo ago';
     return Math.floor(days / 365) + 'y ago';
   }
 
-  fu
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>

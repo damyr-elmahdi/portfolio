@@ -327,7 +327,7 @@
   <p class="contact-sub">// Don't be a stranger</p>
   <h2 class="contact-heading">Let's Build Something <span>Great</span></h2>
   <p class="contact-desc">I'm currently open to full-time roles and interesting freelance projects. Have an idea or an opportunity? Let's talk.</p>
-  <a href="mailto:mahdidamyr@gmail.com" class="btn">Say Hello →</a>
+  <a href="/cdn-cgi/l/email-protection#b8d5d9d0dcd1dcd9d5c1caf8dfd5d9d1d496dbd7d5" class="btn">Say Hello →</a>
   <div class="contact-links">
     <a href="https://github.com/damyr-elmahdi" class="contact-link">GitHub</a>
     <a href="https://www.linkedin.com/in/el-mahdi-damyr" class="contact-link">LinkedIn</a>
@@ -340,7 +340,7 @@
   <span>© 2026 ELMAHDI DAMYR — DESIGNED & BUILT WITH INTENT</span>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   let allRepos = [];
   let currentSort = 'stars';
 
@@ -358,7 +358,7 @@
     showSkeletons();
 
     try {
-      const userRes = await fetch('https://github.com/damyr-elmahdi');
+      const userRes = await fetch('/api/github?path=/users/' + username);
       if (!userRes.ok) {
         if (userRes.status === 404) throw new Error('User "' + username + '" not found on GitHub');
         if (userRes.status === 403) throw new Error('API rate limit reached — try again in a minute');
@@ -367,7 +367,7 @@
       const user = await userRes.json();
 
       setStatus('// Fetching repositories...', 'loading');
-      const repoRes = await fetch('https://api.github.com/users/' + username + '/repos?per_page=100&sort=pushed');
+      const repoRes = await fetch('/api/github?path=/users/' + username + '/repos&per_page=100&sort=pushed');
       if (!repoRes.ok) throw new Error('Failed to fetch repos');
       const repos = await repoRes.json();
 
@@ -471,9 +471,4 @@
     return Math.floor(days / 365) + 'y ago';
   }
 
-  function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-</script>
-</body>
-</html>
+  fu

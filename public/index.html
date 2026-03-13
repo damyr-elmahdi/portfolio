@@ -76,28 +76,14 @@
     .stat-num { font-family: var(--head); font-size: 2.8rem; font-weight: 700; color: var(--accent); text-shadow: 0 0 20px rgba(0,255,224,0.3); display: block; }
     .stat-label { font-size: 0.7rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
 
-    /* ── GITHUB CONNECT ── */
-    .gh-connect { background: var(--panel); border: 1px solid var(--border); padding: 1.8rem 2.2rem; margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
-    .gh-connect-label { font-size: 0.72rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; white-space: nowrap; padding-top: 0.7rem; }
-    .gh-connect-label span { color: var(--accent3); }
-    .gh-input-group { display: flex; flex-direction: column; flex: 1; min-width: 260px; gap: 0.5rem; }
-    .gh-input-row { display: flex; }
-    .gh-prefix { padding: 0.65rem 0.9rem; background: var(--border); font-size: 0.78rem; color: var(--muted); white-space: nowrap; border: 1px solid var(--border); border-right: none; }
-    .gh-input { flex: 1; padding: 0.65rem 1rem; background: var(--bg2); border: 1px solid var(--border); border-right: none; outline: none; font-family: var(--mono); font-size: 0.82rem; color: var(--accent); caret-color: var(--accent); }
-    .gh-input::placeholder { color: var(--muted); }
-    .gh-fetch-btn { padding: 0.65rem 1.8rem; background: transparent; border: 1px solid var(--accent); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-    .gh-fetch-btn:hover { background: var(--accent); color: var(--bg); }
-    .gh-fetch-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .gh-status { font-size: 0.72rem; letter-spacing: 2px; min-height: 1.2rem; }
     .gh-status.loading { color: var(--accent2); } .gh-status.error { color: var(--accent3); } .gh-status.success { color: var(--accent); }
-
     .gh-profile { display: none; align-items: center; gap: 1rem; padding: 1rem 1.5rem; background: rgba(0,255,224,0.04); border: 1px solid rgba(0,255,224,0.15); margin-bottom: 1.5rem; flex-wrap: wrap; }
     .gh-profile.visible { display: flex; }
     .gh-avatar { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
     .gh-profile-name { font-family: var(--head); font-size: 1.1rem; font-weight: 600; color: #fff; letter-spacing: 2px; }
     .gh-profile-meta { font-size: 0.72rem; color: var(--muted); letter-spacing: 2px; margin-top: 0.2rem; }
     .gh-profile-meta span { color: var(--accent2); margin-right: 1rem; }
-
     .gh-sort-bar { display: none; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
     .gh-sort-bar.visible { display: flex; }
     .gh-sort-label { font-size: 0.68rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
@@ -105,7 +91,6 @@
     .sort-btn:hover, .sort-btn.active { border-color: var(--accent); color: var(--accent); }
     .gh-repo-count { font-size: 0.68rem; letter-spacing: 2px; color: var(--muted); margin-left: auto; }
 
-    /* ── PROJECT CARDS ── */
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
     .project-card { background: var(--panel); border: 1px solid var(--border); padding: 2rem; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); display: flex; flex-direction: column; }
     .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.3s; }
@@ -122,14 +107,12 @@
     .proj-link { font-size: 0.7rem; letter-spacing: 2px; text-decoration: none; color: var(--accent); text-transform: uppercase; transition: text-shadow 0.2s; }
     .proj-link:hover { text-shadow: 0 0 10px rgba(0,255,224,0.6); }
     .proj-link::before { content: '-> '; }
-
     .empty-state { text-align: center; padding: 4rem 2rem; color: var(--muted); font-size: 0.82rem; letter-spacing: 2px; border: 1px dashed var(--border); grid-column: 1/-1; }
     .empty-state .em-icon { font-size: 2rem; margin-bottom: 1rem; opacity: 0.4; }
-
     .skeleton { background: linear-gradient(90deg, var(--panel) 25%, var(--border) 50%, var(--panel) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 2px; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    /* ── SKILLS ── */
+    /* ── SKILLS (updated) ── */
     .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
     .skill-group { background: var(--panel); border: 1px solid var(--border); padding: 1.8rem; }
     .skill-group-title { font-family: var(--head); font-size: 0.9rem; font-weight: 600; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
@@ -139,18 +122,81 @@
     .skill-bar { height: 3px; background: var(--border); overflow: hidden; }
     .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); animation: fillBar 1.4s ease forwards; transform-origin: left; }
 
-    /* ── CONTACT ── */
+    /* ── CONTACT (with icons) ── */
     #contact { text-align: center; padding-bottom: 10rem; }
     .contact-sub { font-size: 0.8rem; letter-spacing: 3px; color: var(--muted); margin-bottom: 1rem; }
     .contact-heading { font-family: var(--head); font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; letter-spacing: 3px; color: #fff; margin-bottom: 1.5rem; }
     .contact-heading span { color: var(--accent); }
     .contact-desc { max-width: 480px; margin: 0 auto 2.5rem; font-size: 0.85rem; color: var(--muted); line-height: 1.9; }
     .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem; }
-    .contact-link { font-size: 0.72rem; letter-spacing: 3px; text-decoration: none; color: var(--muted); text-transform: uppercase; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem; }
-    .contact-link:hover { color: var(--accent); }
-    .contact-link::before { content: '//'; color: var(--accent3); }
+    .contact-link {
+      font-size: 0.72rem; letter-spacing: 3px; text-decoration: none; color: var(--muted);
+      text-transform: uppercase; transition: color 0.2s, text-shadow 0.2s;
+      display: flex; align-items: center; gap: 0.55rem;
+    }
+    .contact-link:hover { color: var(--accent); text-shadow: 0 0 10px rgba(0,255,224,0.5); }
+    .contact-link svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
     footer { position: relative; z-index: 1; text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-size: 0.7rem; letter-spacing: 3px; color: var(--muted); }
     .corner-deco { position: absolute; top: 0; right: 0; width: 80px; height: 80px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); opacity: 0.2; }
+
+    /* ── RESUME MODAL ── */
+    .resume-btn-trigger {
+      display: inline-block; padding: 0.75rem 2rem; font-family: var(--mono); font-size: 0.72rem;
+      letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+      border: 1px solid var(--muted); color: var(--muted); background: transparent;
+      cursor: pointer; transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .resume-btn-trigger:hover { background: var(--muted); color: var(--bg); }
+    .resume-btn-trigger svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9000;
+      background: rgba(8,11,15,0.92); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--panel); border: 1px solid var(--accent);
+      width: 90vw; max-width: 860px; height: 88vh;
+      display: flex; flex-direction: column;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      animation: fadeUp 0.25s ease;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-title { font-family: var(--head); font-size: 1rem; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; }
+    .modal-actions { display: flex; align-items: center; gap: 1rem; }
+    .modal-close {
+      background: none; border: 1px solid var(--border); color: var(--muted);
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 2px;
+      padding: 0.35rem 0.9rem; cursor: pointer; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { border-color: var(--accent3); color: var(--accent3); }
+    .modal-download {
+      background: none; border: 1px solid var(--accent); color: var(--accent);
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 2px;
+      padding: 0.35rem 0.9rem; cursor: pointer; text-transform: uppercase;
+      transition: all 0.2s; text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    }
+    .modal-download:hover { background: var(--accent); color: var(--bg); }
+    .modal-download svg { width: 12px; height: 12px; fill: currentColor; }
+    .modal-body { flex: 1; overflow: hidden; position: relative; }
+    .modal-body iframe {
+      width: 100%; height: 100%; border: none;
+      background: #fff;
+    }
+    .modal-fallback {
+      display: none; padding: 3rem 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; line-height: 2;
+    }
+    .modal-fallback a { color: var(--accent); text-decoration: none; }
+    .modal-fallback a:hover { text-decoration: underline; }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
@@ -166,6 +212,7 @@
     @media (max-width: 600px) {
       nav ul { display: none; }
       .hero-name { font-size: 2.8rem; }
+      .modal-box { height: 95vh; }
     }
   </style>
 </head>
@@ -200,14 +247,14 @@
       <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cmd">whoami</span></span>
       <span class="term-line term-out">elmhdi_damyr</span>
       <span class="term-line"> </span>
-      <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cmd">cat skills.txt</span></span>
-      <span class="term-line term-out">React · Node · TypeScript</span>
-      <span class="term-line term-out">Angular · Express · Spring Boot  </span>
-      <span class="term-line term-out">Python · MySQL · Docker</span>
-      <span class="term-line term-out">mongoDB · Redis · GraphQL</span>
+      <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cmd">cat stack.txt</span></span>
+      <span class="term-line term-out">React · Vite · TailwindCSS</span>
+      <span class="term-line term-out">Laravel 12 · MySQL · PHP</span>
+      <span class="term-line term-out">Arduino · C++ · Wokwi</span>
+      <span class="term-line term-out">Docker · Git · Figma</span>
       <span class="term-line"> </span>
       <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cmd">git log --oneline -1</span></span>
-      <span class="term-line term-comment"># 3 years building prod systems</span>
+      <span class="term-line term-comment"># Based in Casablanca, Morocco</span>
       <span class="term-line"> </span>
       <span class="term-line"><span class="term-prompt">❯ </span><span class="term-cursor"></span></span>
     </div>
@@ -223,11 +270,17 @@
   </div>
   <div class="about-grid">
     <div class="about-text">
-      <p>Hey — I'm <span>Elmahdi</span>, a full stack developer based in San Francisco. I specialize in building <span>fast, reliable web applications</span> from the ground up.</p>
-      <p>I care deeply about clean code, thoughtful architecture, and the developer experience. I've shipped products used by thousands of users across fintech, SaaS, and open-source tooling.</p>
-      <p>When I'm not coding, I'm contributing to open source, writing about systems design, or tinkering with my homelab.</p>
+      <p>Hey — I'm <span>Elmahdi</span>, a full stack developer based in <span>Casablanca, Morocco</span>. I specialize in building <span>fast, reliable web applications</span> from the ground up.</p>
+      <p>My main stack is <span>React + Vite + TailwindCSS</span> on the frontend and <span>Laravel 12 + MySQL</span> on the backend. I also build embedded systems and electronics projects with <span>Arduino, C++, and Wokwi</span>.</p>
+      <p>I enjoy learning, building real-world projects, and improving my skills through hands-on experiments. Always open to collaboration and new challenges!</p>
       <br/>
-      <a href="#contact" class="btn" style="font-size:0.72rem;">Let's Talk →</a>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+        <a href="#contact" class="btn" style="font-size:0.72rem;">Let's Talk →</a>
+        <button class="resume-btn-trigger" onclick="openResume()">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+          View Resume
+        </button>
+      </div>
     </div>
     <div class="about-stats">
       <div class="stat-box"><span class="stat-num">3+</span><span class="stat-label">Years Exp</span></div>
@@ -245,11 +298,7 @@
     <h2 class="section-title">Projects</h2>
     <div class="section-line"></div>
   </div>
-
-  <!-- GitHub status (loading indicator only) -->
   <div class="gh-status" id="ghStatus" style="margin-bottom:1rem;"></div>
-
-  <!-- Profile (shown after fetch) -->
   <div class="gh-profile" id="ghProfile">
     <img class="gh-avatar" id="ghAvatar" src="" alt="avatar"/>
     <div>
@@ -258,8 +307,6 @@
     </div>
     <a id="ghProfileLink" href="#" target="_blank" rel="noopener" class="proj-link" style="margin-left:auto;">View Profile</a>
   </div>
-
-  <!-- Sort bar -->
   <div class="gh-sort-bar" id="ghSortBar">
     <span class="gh-sort-label">// Sort:</span>
     <button class="sort-btn active" onclick="sortRepos('stars',this)">★ Stars</button>
@@ -268,17 +315,15 @@
     <button class="sort-btn" onclick="sortRepos('name',this)">A–Z Name</button>
     <span class="gh-repo-count" id="ghRepoCount"></span>
   </div>
-
-  <!-- Grid -->
   <div class="projects-grid" id="projectsGrid">
     <div class="empty-state">
       <div class="em-icon">⌗</div>
-      <div>// ENTER YOUR GITHUB USERNAME ABOVE TO LOAD YOUR REPOS</div>
+      <div>// LOADING REPOSITORIES...</div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
+<!-- SKILLS (your real stack) -->
 <section id="skills">
   <div class="section-header">
     <span class="section-num">03</span>
@@ -286,23 +331,65 @@
     <div class="section-line"></div>
   </div>
   <div class="skills-container">
+    <!-- Frontend -->
     <div class="skill-group">
       <div class="skill-group-title">Frontend</div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">React / Next.js</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">TypeScript</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">CSS / Tailwind</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">React</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Vite</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">TailwindCSS</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">HTML5 / CSS3 / JS</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
     </div>
+    <!-- Backend -->
     <div class="skill-group">
       <div class="skill-group-title">Backend</div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">Node.js / Express</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">Python / FastAPI</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">PostgreSQL / Redis</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Laravel 12</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">PHP</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">MySQL</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Node.js / Express</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
     </div>
+    <!-- Embedded & Tools -->
     <div class="skill-group">
-      <div class="skill-group-title">DevOps & Tools</div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">Docker / K8s</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">AWS / Vercel</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
-      <div class="skill-item"><div class="skill-top"><span class="skill-name">CI/CD / Git</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-group-title">Embedded & Tools</div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Arduino / C++</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Wokwi / Electronics</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Docker / Git</span><span class="skill-pct">78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Figma / Canva</span><span class="skill-pct">72%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -317,12 +404,51 @@
   <p class="contact-sub">// Don't be a stranger</p>
   <h2 class="contact-heading">Let's Build Something <span>Great</span></h2>
   <p class="contact-desc">I'm currently open to full-time roles and interesting freelance projects. Have an idea or an opportunity? Let's talk.</p>
-  <a href="/cdn-cgi/l/email-protection#b8d5d9d0dcd1dcd9d5c1caf8dfd5d9d1d496dbd7d5" class="btn">Say Hello →</a>
+  <a href="mailto:mahdidamyr@gmail.com" class="btn">Say Hello →</a>
   <div class="contact-links">
-    <a href="https://github.com/damyr-elmahdi" class="contact-link">GitHub</a>
-    <a href="https://www.linkedin.com/in/el-mahdi-damyr" class="contact-link">LinkedIn</a>
-    <a href="https://x.com/DAM_ELMAHDI" class="contact-link">Twitter</a>
-    <a href="https://docs.google.com/document/d/1-g5mZyxdLd7ncIy3pPAD8VjCF-H1T9YF/edit?usp=drive_link&ouid=111782307825177430789&rtpof=true&sd=true" class="contact-link">Resume</a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/damyr-elmahdi" target="_blank" rel="noopener" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://linkedin.com/in/el-mahdi-damyr-51ba292a2/" target="_blank" rel="noopener" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+
+    <!-- Twitter / X -->
+    <a href="https://x.com/DAM_ELMAHDI" target="_blank" rel="noopener" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Twitter
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://facebook.com/damir.elmahdi/" target="_blank" rel="noopener" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      Facebook
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://instagram.com/damirelmahdi/" target="_blank" rel="noopener" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      Instagram
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:mahdidamyr@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Email
+    </a>
+
+    <!-- Resume -->
+    <button class="contact-link" onclick="openResume()" style="background:none;border:none;cursor:pointer;font-family:var(--mono);">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6zm2-5h8v1H8zm0-3h8v1H8zm0-3h4v1H8z"/></svg>
+      Resume
+    </button>
+
   </div>
 </section>
 
@@ -330,11 +456,86 @@
   <span>© 2026 ELMAHDI DAMYR — DESIGNED & BUILT WITH INTENT</span>
 </footer>
 
+<!-- ── RESUME MODAL ── -->
+<div class="modal-overlay" id="resumeModal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">// Resume — Elmahdi Damyr</div>
+      <div class="modal-actions">
+        <a
+          href="https://docs.google.com/document/d/1-g5mZyxdLd7ncIy3pPAD8VjCF-H1T9YF/export?format=pdf"
+          target="_blank" rel="noopener"
+          class="modal-download"
+        >
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Download PDF
+        </a>
+        <button class="modal-close" onclick="closeResume()">✕ Close</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <iframe
+        id="resumeFrame"
+        src=""
+        title="Resume"
+        onload="onFrameLoad(this)"
+        onerror="showFallback()"
+      ></iframe>
+      <div class="modal-fallback" id="resumeFallback">
+        <p style="margin-bottom:1rem;font-size:1.5rem;">⚠</p>
+        <p>Preview couldn't load (Google Docs blocks embedding).</p>
+        <p style="margin-top:0.8rem;">
+          <a href="https://docs.google.com/document/d/1-g5mZyxdLd7ncIy3pPAD8VjCF-H1T9YF/edit?usp=drive_link" target="_blank" rel="noopener">Open in Google Docs ↗</a>
+          &nbsp;·&nbsp;
+          <a href="https://docs.google.com/document/d/1-g5mZyxdLd7ncIy3pPAD8VjCF-H1T9YF/export?format=pdf" target="_blank" rel="noopener">Download PDF ↗</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+  /* ── Resume modal ── */
+  const RESUME_PREVIEW = 'https://docs.google.com/document/d/1-g5mZyxdLd7ncIy3pPAD8VjCF-H1T9YF/preview';
+
+  function openResume() {
+    const modal = document.getElementById('resumeModal');
+    const frame = document.getElementById('resumeFrame');
+    if (!frame.src || frame.src === window.location.href) {
+      frame.src = RESUME_PREVIEW;
+    }
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeResume() {
+    document.getElementById('resumeModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('resumeModal')) closeResume();
+  }
+
+  function onFrameLoad(iframe) {
+    // If the document returned an error page, show fallback
+    try {
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      if (doc && doc.title && doc.title.toLowerCase().includes('error')) showFallback();
+    } catch(e) { /* cross-origin — that's fine, preview loaded */ }
+  }
+
+  function showFallback() {
+    document.getElementById('resumeFrame').style.display = 'none';
+    document.getElementById('resumeFallback').style.display = 'block';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeResume(); });
+
+  /* ── GitHub repos ── */
   const GITHUB_USERNAME = 'damyr-elmahdi';
   let allRepos = [], currentSort = 'stars';
 
-  // Auto-fetch on page load
   document.addEventListener('DOMContentLoaded', () => fetchGitHub());
 
   async function fetchGitHub() {
@@ -348,15 +549,12 @@
         throw new Error('GitHub API error (' + userRes.status + ')');
       }
       const user = await userRes.json();
-
       const repoRes = await fetch('/api/github?path=/users/' + GITHUB_USERNAME + '/repos&per_page=100&sort=pushed');
       if (!repoRes.ok) throw new Error('Failed to fetch repos');
       const repos = await repoRes.json();
-
       allRepos = repos.filter(r => !r.fork);
       showProfile(user);
       sortRepos(currentSort, null);
-
       const hidden = repos.length - allRepos.length;
       setStatus('// ' + allRepos.length + ' repos loaded' + (hidden > 0 ? ' (' + hidden + ' forks hidden)' : ''), 'success');
     } catch (err) {
